@@ -1,0 +1,156 @@
+// надо будет добавить что типа при закрытии и открытии файла весь файл прочитывался находились двойники и удалялись
+class database{
+    str path;
+    str filename;
+def __init__(self): #конструктор
+
+}   
+
+    """public String check(){
+        System.out.println("введите имя файла");
+        try{
+            filename = Scanner.next();
+            path = Path.of(filename);
+            return filename;
+        }
+        catch(NullPointerException e){
+            System.out.println("имя не то/нет такого файла");
+        }
+        return filename;
+    }
+    public void create(){
+        System.out.printf("Введите имя создаваемой базы данных");
+        filename = Scanner.next();
+        Path path = Path.of(filename); //путь к файлу бд
+        try {
+            Files.createFile(path);
+        } catch (IOException e) {
+            System.out.println("Не удалось создать файл. Ошибка: " + e.getMessage());
+        }
+
+        try {
+            Files.writeString(path, "id  |  name  |  brand  |  batch  |  in stock \n");
+        } catch (IOException e) {
+            System.out.println("Ошибка при записи: " + e.getMessage());
+        }
+    }
+
+    public void read(){
+        try {BufferedReader br = new BufferedReader(new FileReader(this.filename));
+        }
+        catch(FileNotFoundException e){} //спросить где еще можно указать
+    }
+
+    public void insert(){
+        yarn_row row = new yarn_row();
+        Scanner Scanner = new Scanner(System.in);
+        this.check(); //Я НЕ ЗНАЮ КАК ЭТО РАБОТАЕТ И ЧТО ОНО ТАМ ПЕРЕДАЕТ ГЛАВНОЕ ЧТО РАБОТАЕТ
+        try{
+        printf("введите данные через пробел в порядке id name brand batch in_stock");
+        row.id = Scanner.nextInt();
+        row.name = Scanner.next();
+        row.brand = Scanner.next();
+        row.batch = Scanner.nextInt();
+        row.in_stock = Scanner.nextBoolean();}
+        catch(InputMismatchException e){
+            System.out.println("Ошибка записи: неверный формат in_stock. по умолчанию установлено false");
+        }
+
+        try (FileWriter writer = new FileWriter(this.filename, true)) { //тру чтобы запись шла в конец файла
+            writer.write(row.line() + "\n"); // строка и перенос
+            //Files.flush();
+        } catch (IOException e) {
+            System.out.println("Ошибка записи: " + e.getMessage());
+        }
+    }
+
+    void print_table(){
+        this.check();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }}
+
+
+    void findintable(){
+        this.check();
+        int id;
+    try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        String line;
+        while ((line = br.readLine()) != null) {
+            //крч тут надо тип чтоб читало первый инт в каждой строке мб через сканнер?
+            Scanner.nextInt();
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
+    }}
+
+
+    void print_row(){//нужно дать выбор вернуть всю строку или что то отдельное
+        System.out.printf("введите номер id ");
+        int id = Scanner.nextInt();
+        System.out.printf(this.row.line());
+    }
+
+    // удалить
+    /*void remove() {
+        this.check();
+        Scanner filescan = new Scanner(new FileReader(filename));
+        System.out.print("введите номер id ");
+        int id_todelete = Scanner.nextInt();
+
+        try (
+                BufferedReader br = new BufferedReader(new FileReader(filename))
+
+        ) {
+                 try (   BufferedWriter wr = new BufferedWriter(new FileWriter(filename, true)){
+            String line;
+            while ((line = br.readLine()) != null) { //читаем СТРОКИ
+
+                //крч тут надо тип чтоб читало первый инт в каждой строке мб через сканнер?
+                int current_id = line.nextInt(); //НАМ НУЖНО ЧТО БЫ СКАНИРОВАЛО ФАЙЛ
+                    if (current_id == id_todelete) {
+                        //крч тут надо тип чтоб читало каждую строчку и первый инт в каждой строке мб через сканнер? и если совпадает то
+                        wr.write("");
+                    }
+                }
+            }
+            catch (IOException e) {
+                    e.printStackTrace();
+                }
+        }
+
+
+        catch (IOException e) {
+        e.printStackTrace();
+    }
+    }*/
+
+    // очистит
+    void clear(){
+        this.check();
+        try {
+            new FileWriter(filename);
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    // delete
+    void delete(){
+        this.check();
+        try{
+        Files.delete(this.path); //поч падает если катч прописан и поменять на deleteIfExists
+        }
+        catch (NoSuchFileException e){
+        System.out.println("Ошибка: файла и так нет " + e.getMessage());
+        }
+        catch (java.io.IOException e){
+            System.out.println("Ошибка: файла и так нет " + e.getMessage());
+        }
+    }*/"""
